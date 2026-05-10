@@ -1,0 +1,11 @@
+services:
+  stackwatch:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./config.yml:/config/config.yml:ro
+      - ./data:/data
+    environment:
+      - STACKWATCH_DB_PATH=/data/state.db
+    command: ["run", "--config", "/config/config.yml"]

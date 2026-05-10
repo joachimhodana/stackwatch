@@ -1,0 +1,36 @@
+# Stackwatch root configuration. Secrets: use ${ENV_VAR} (values from process env / .env via Docker).
+
+llm:
+  # Which registered LLM provider id to use (see stackwatch.llm)
+  provider: groq
+  api_key: ${GROQ_API_KEY}
+  base_url: https://api.groq.com/openai/v1
+  default_model: llama-3.1-8b-instant
+
+sources:
+  - id: python_prerelease
+    enabled: true
+
+pipeline:
+  steps:
+    - id: summarize
+      enabled: true
+
+notifications:
+  - id: discord
+    enabled: true
+    config:
+      webhook_url: ${DISCORD_WEBHOOK_URL}
+
+  - id: email_smtp
+    enabled: false
+    config:
+      host: ${SMTP_HOST}
+      port: 587
+      username: ${SMTP_USER}
+      password: ${SMTP_PASSWORD}
+      from_addr: ${SMTP_FROM}
+      to_addrs:
+        - ${SMTP_TO}
+      use_tls: true
+      subject_prefix: "[Stackwatch] "
